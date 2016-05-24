@@ -4,7 +4,7 @@ Following Clay Breshears 'The Art of Concurrency'
 
 * Centroid Computatation: If all data points of a cluster are known, the sum  (parallel reduction) can and therefore the centroid of a cluster can be calculated separately (by division)
 
-* Distance Calculation: Each points distance to cluster centroids can be calculated separately
+* Distance Calculation: Each point's distance to cluster centroids can be calculated separately
 
 * Point Assignment: Each point can be assigned to the cluster containing the closest cluster centroid separately
 
@@ -16,22 +16,22 @@ For problems, see chapter 11.1, 'Structured Parallel Programming' by McCool, Rob
 ## Rule 2: Implement Concurrency at the Highest Level Possible
 
 * bottom-up/top-down
-* computational hostspots: distance calculation
+* computational hotspots: distance calculation
 * Highest level: 
-We want to have seperate test runs, so we always consider one data points file and run strategy to take advantage of all cores,
+We want to have separate test runs, so we always consider one data points file and run strategy to take advantage of all cores,
 so we won't parallelize here already.
-* Next highest level could be to split the list of points into n sublists(e.g. by number of cores). Not splitting the list at all equal the sequential version.
+* Next highest level could be to split the list of points into n sub-lists(e.g. by number of cores). Not splitting the list at all equal the sequential version.
 * Least highest level would be to open up a thread for each point in the list (as it is done in the first version of my implementation)
 
--> points should be split into n equally sized sublists and processed by n threads
+-> points should be split into n equally sized sub-lists and processed by n threads
 -> sync step needed in order to update centroids
 
 ## Rule 3: Plan Early for Scalability to Take Advantage of Increasing Numbers of Cores
 
 * plan for the use of extra threads on extra cores
 
-* If the amount of sublists (see rule 2) is to be decided by the amount available cores, the amount of threads is also decided by that number.
-* If the amount of sublists is to be decided by the amount of clusters (k), there can't be an adjustment in number of threads for workstations with more cores.
+* If the amount of sub-lists (see rule 2) is to be decided by the amount available cores, the amount of threads is also decided by that number.
+* If the amount of sub-lists is to be decided by the amount of clusters (k), there can't be an adjustment in number of threads for workstations with more cores.
 
 -> Number of available cores seems to be the best solution to this problem
 
@@ -56,7 +56,7 @@ so we won't parallelize here already.
 
 ## Rule 7: Use Thread-Local Storage Whenever Possible or Associate Locks to Specific Data
 
-* 'Synchronization is a neccesary evil'
+* 'Synchronization is a neccessary evil'
   * -> keep it to a minimum by using thread-local storage
 shared updates as infrequently as possible (centroid update: is necessary after every iteration)
   * -> thread-local storage APIs
@@ -65,7 +65,7 @@ Be careful with locks
 ## Rule 8: Dare to Change the Algorithm for a Better Chance of Concurrency
 
 * -> interesting example of Matrix Multiplication Divide & Conquer Method
-'When the submatrices achieve a given size, switch to a serial algorithm.'
+'When the sub-matrices achieve a given size, switch to a serial algorithm.'
 
 * other approach:
 divide by rows/columns/blocks
